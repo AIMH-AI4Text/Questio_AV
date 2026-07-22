@@ -1,54 +1,135 @@
-# Authorship Verification for Medieval Latin 
-This repository contains a system for authorship verification of medieval Latin texts, implementing feature extraction, distributional random oversampling, and classification algorithms to determine text authorship.
+# Authorship Verification: the Quaestio de aqua et terra
 
-## Project Structure
+This repository contains the code and results for our experiments on medieval Latin authorship verification and authorship attribution, with a special focus on *Quaestio de aqua et terra*.
 
-The project is organized into the following modules:
+The repository currently includes:
 
-- **data_preparation**: Contains tools for corpus loading and text segmentation
-- **feature_extraction**: Implements various feature extraction methods for text analysis
-- **oversampling**: Contains the Distributional Random Oversampling (DRO) algorithm and supporting functions
-- **main.py**: Main execution script for the authorship verification system
+- the **verification** pipeline (`authorship_verification.py`)
+- the **attribution** pipeline (`authorship_attribution.py`)
+- the reusable feature-extraction and preprocessing code under `questio/`
+- selected analysis scripts under `analysis/`
+- the corpus under `Quaestio-corpus/`
+- the experiment outputs under `results/`
 
-## Requirements
 
-The project comes with a _requirements.txt_ file. 
+## Repository Structure
 
-In case you want to create your own environment, follow these steps: Create a conda environment and install spaCy's _la_core_web_lg_ core. This core requires older versions of numpy,
-that should be installed before installing other packages such as scipy:
+### Core experiment scripts
 
-```bash
-conda create -n questio python=3.10 -y
-conda activate questio
+- `authorship_verification.py`
+  Binary authorship verification. By default, it runs the Dante-vs-rest verifier with the post-ablation feature configuration. It supports:
+  - single-document testing
+  - leave-one-out (`--test loo`)
+  - optional calibration (`--calib`)
+  - optional disabling of DRO (`--no-dro`)
+  - feature-family toggles from the command line
 
-pip install "numpy>=1.22.4,<1.29.0"
-pip install scipy gensim scikit-learn nltk tqdm
-pip install "spacy>=3.8.11,<3.9.0"
+- `authorship_attribution.py`
+  Multiclass authorship attribution. It supports:
+  - single-document testing
+  - leave-one-out (`--test loo`)
+  - optional removal of singleton authors (`--remove-mono-authors`)
+  - export of posterior probabilities for all candidate authors
 
-pip install \
-"https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.5-py3-none-any.whl"
-```
+- `ablation_search.py`
+  Greedy backward feature ablation for the verification setup.
 
-You should also download some _nltk_ models:
+- `run_feature_ablation.sh`
+  Convenience launcher for the ablation search.
+
+### Analysis scripts
+
+The `analysis/` directory contains supporting scripts used to inspect results or produce secondary analyses; the most important ones include:
+
+- `analysis/explain_questio.py`: positive and negative local/global feature explanations
+- `analysis/find_similar_texts.py`: nearest-neighbour search for a query text
+
+## Environment
+
+Make sure you install the packages required by the scripts you plan to run, in particular:
+
+- Python 3.10
+- `numpy`
+- `scipy`
+- `scikit-learn`
+- `nltk`
+- `tqdm`
+- `spacy`
+- the Latin spaCy model `la_core_web_lg`
+
+You should also download the NLTK sentence tokenizer resources, e.g.:
 
 ```python
 import nltk
 nltk.download('punkt_tab')
 ```
 
-## Usage
+## Important Note on spaCy and Reproducibility
 
-The system can be run in three modes based on the `--test-document` argument:
+The original preprocessing cache was generated with an older Latin spaCy setup (v 3.7.7). In practice, reproducing exactly the same processed documents with a fresh modern spaCy installation is difficult.
+For this reason, the repository includes the precomputed light cache file:
 
-1. Full Leave-One-Out:
-This runs verification on all documents in the corpus.
+- `.cache/light_processed_docs3.7.7.uvnorm.pkl`
 
-2. Author-specific Leave-One-Out:
-This only processes documents by the specified author.
+This cache should be treated as part of the reproducible experimental material. The current experiments are designed to load this cache directly rather than rebuild it from scratch. If you prefer to use the current spaCy version, simply set the variable DEFAULT_CACHE_FILE to a new cache filename that will be created the first time and dumped for subsequent faster runs. For example:
 
-3. Single Document Verification:
-This verifies only the specified document.
+```bash
+python authorship_attribution.py \
+  --test "dante - quaestio" \
+  --results aa_questio \
+  --cache-file my_new_cache.pkl
+```
 
-The target author can be set with `--target`:
-By default, target author is "Dante" and test-document is empty (full LOO).
+## Main Commands
+
+### Authorship verification
+
+Single test document:
+
+```bash
+python authorship_verification.py \
+  --test "dante - quaestio" \
+  --results DanteVerifier.postAblation.calib \
+  --target Dante \
+  --calib
+```
+
+Leave-one-out:
+
+```bash
+python authorship_verification.py \
+  --test loo \
+  --results DanteVerifier.postAblation.calib \
+  --target Dante \
+  --calib
+```
+
+
+### Authorship attribution
+
+Leave-one-out on authors with at least two texts:
+
+```bash
+python authorship_attribution.py \
+  --test loo \
+  --results aa_loo_nomono \
+  --remove-mono-authors
+```
+
+Run only on the *Quaestio*:
+
+```bash
+python authorship_attribution.py \
+  --test "dante - quaestio" \
+  --results aa_questio \
+```
+
+## Included Results
+
+The repository intentionally includes the result files. Important result directories include:
+
+- `results/verification/`: authorship verification runs, ablation results, and summaries
+- `results/attribution/`: authorship attribution runs and summaries
+- `results/explanations/`: explanation tables for the *Quaestio*
+- `results/questio_heatmap/`: intermediate and rendered heatmap outputs
 

@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 
-DEFAULT_RESULTS_DIR = Path('results/AV_res_noTolomeo')
+DEFAULT_RESULTS_DIR = Path('results/verification')
 DEFAULT_PREFIX = 'feature_ablation'
 SUMMARY_SUFFIX = '.summary.txt'
 

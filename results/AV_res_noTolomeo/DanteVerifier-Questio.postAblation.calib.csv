@@ -1,2 +1,0 @@
-Target author,Document test,Proba,Decision,True label,Correct,TP,TN,FP,FN,Soft TP,Soft TN,Soft FP,Soft FN,Model,Calibration,Features
-Dante,Dante - Quaestio_0,0.9999757178776905,1,1,1,100,0,0,0,0.9999757178776905,0.0,0.0,2.4282122309537968e-05,Logistic Regressor,True,FeaturesVerbalEndings; FeaturesMendenhall; FeaturesDistortedView; FeaturesSentenceLength; FeaturesPOST; FeaturesCharNGram

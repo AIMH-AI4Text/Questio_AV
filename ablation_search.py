@@ -12,7 +12,7 @@ DEFAULT_TEST_SELECTION = os.environ.get('TEST_SELECTION', 'loo')
 DEFAULT_CACHE_FILE = os.environ.get('CACHE_FILE', 'light_processed_docs3.7.7.uvnorm.pkl')
 DEFAULT_RESULT_PREFIX = os.environ.get('RESULT_PREFIX', 'feature_ablation')
 DEFAULT_TARGET_AUTHOR = os.environ.get('TARGET_AUTHOR', 'Dante')
-DEFAULT_RESULTS_DIR = Path(os.environ.get('RESULTS_DIR', 'results/AV_res_noTolomeo'))
+DEFAULT_RESULTS_DIR = Path(os.environ.get('RESULTS_DIR', 'results/verification'))
 
 DEFAULT_FEATURES = [
     'function-words',
