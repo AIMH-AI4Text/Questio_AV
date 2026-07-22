@@ -1,0 +1,25 @@
+Authorship Verification Run Summary
+Target author: Dante
+Random seed: 0
+Test selection: loo
+Total evaluated documents: 330
+
+Model: Logistic Regressor
+Documents: 330
+Accuracy: 0.987879
+F1: 0.882353
+Precision: 0.833333
+Recall: 0.937500
+Soft F1: 0.819112
+Soft Precision: 0.744399
+Soft Recall: 0.910496
+Mean probability: 0.059303
+TP: 15
+TN: 311
+FP: 3
+FN: 1
+Soft TP mass: 14.567941
+Soft TN mass: 308.997866
+Soft FP mass: 5.002134
+Soft FN mass: 1.432059
+
