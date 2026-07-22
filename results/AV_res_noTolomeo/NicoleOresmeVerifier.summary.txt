@@ -1,0 +1,26 @@
+Authorship Verification Run Summary
+Target author: Nicole Oresme
+Random seed: 0
+Test selection: dante - quaestio
+DRO: True
+Total evaluated documents: 1
+
+Model: Logistic Regressor
+Documents: 1
+Accuracy: 1.000000
+F1: 0.000000
+Precision: 0.000000
+Recall: 0.000000
+Soft F1: 0.000000
+Soft Precision: 0.000000
+Soft Recall: 0.000000
+Mean probability: 0.164384
+TP: 0
+TN: 1
+FP: 0
+FN: 0
+Soft TP mass: 0.000000
+Soft TN mass: 0.835616
+Soft FP mass: 0.164384
+Soft FN mass: 0.000000
+

@@ -1,0 +1,2 @@
+Target author,Document test,Proba,Decision,True label,Correct,TP,TN,FP,FN,Soft TP,Soft TN,Soft FP,Soft FN,Model,Best params,Calibration,DRO,Features
+Nicole Oresme,Dante - Quaestio_0,0.16438449717060372,0,0,1,0,100,0,0,0.0,0.8356155028293963,0.16438449717060372,0.0,Logistic Regressor,"{'C': 9.999999999999999e-05, 'class_weight': None}",True,True,FeaturesVerbalEndings; FeaturesMendenhall; FeaturesDistortedView; FeaturesSentenceLength; FeaturesPOST; FeaturesCharNGram

@@ -1,0 +1,11 @@
+1       Dante   Monarchia       0.917556
+2       Guido Vernani   DeRebrobationeMonarchie 0.912738
+3       Nicole Oresme   QuestionesInMeteorologicaLiberI 0.911516
+4       Nicole Oresme   QuestionesInMeteorologicaLiberII        0.911364
+5       Bartholomeus de Bononia DeLuce  0.907895
+6       Michael Scotus  EximiAtque      0.906170
+7       Robertus Anglicus       GlossaInTractatuDeSphera        0.901366
+8       Ptolemaeus Lucensis     DeterminatioCompendiosa 0.900383
+9       Cicchus Esculanus       CommentumInIohannisdeSacrobosco 0.899131
+10      FilippoVillani  ExpositioSuperComedia   0.894173
+
